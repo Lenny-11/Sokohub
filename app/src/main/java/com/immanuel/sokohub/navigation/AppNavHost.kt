@@ -2,22 +2,33 @@ package com.immanuel.sokohub.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import androidx.navigation.safe.args.generator.NavType
 import com.immanuel.sokohub.ui.screens.about.AboutScreen
 import com.immanuel.sokohub.ui.screens.auth.LoginScreen
 import com.immanuel.sokohub.ui.screens.home.HomeScreen
 import com.immanuel.sokohub.ui.screens.intentscreen.IntentScreen
+import com.immanuel.sokohub.ui.screens.login.Register
 import com.immanuel.sokohub.ui.screens.onboarding.OnboardingScreen
+import com.immanuel.sokohub.ui.screens.products.AddProductScreen
+import com.immanuel.sokohub.ui.screens.products.UpdateProductScreen
+import com.immanuel.sokohub.ui.screens.products.ViewProductScreen
+import com.immanuel.sokohub.ui.screens.scaffold.ScaffoldScreen
 import com.immanuel.sokohub.ui.screens.service.ServiceScreen
+import com.immanuel.sokohub.ui.screens.splash.SplashScreen
+
+
 
 @Composable
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    startDestination: String = ROUT_HOME
+    startDestination: String = ROUT_SPLASH
 ) {
 
     NavHost(
@@ -25,27 +36,53 @@ fun AppNavHost(
         startDestination = startDestination,
         modifier = modifier
     ) {
-        composable(ROUT_HOME) {
-            HomeScreen(navController)
+
+        composable(ROUT_SPLASH) {
+            SplashScreen(navController)
         }
-        composable(ROUT_ABOUT) {
-            AboutScreen(navController)
-        }
-        composable(ROUT_LOGIN) {
-            LoginScreen(navController)
-        }
-        composable(ROUT_SERVICE) {
-            ServiceScreen(navController)
-        }
+
         composable(ROUT_ON) {
             OnboardingScreen(navController)
         }
+
+        composable(ROUT_LOGIN) {
+            LoginScreen(navController)
+        }
+
+        composable(ROUT_REGISTER) {
+            Register(navController)
+        }
+
+        composable(ROUT_HOME) {
+            HomeScreen(navController)
+        }
+
+        composable(ROUT_SERVICE) {
+            ServiceScreen(navController)
+        }
+
         composable(ROUT_INTENT) {
             IntentScreen(navController)
         }
 
+        composable(ROUT_SCAFFOLD) {
+            ScaffoldScreen(navController)
+        }
 
+        composable(ROUT_ABOUT) {
+            AboutScreen(navController)
+        }
+
+        composable(ROUTE_ADD_PRODUCT) { AddProductScreen(navController) }
+
+        composable(ROUTE_VIEW_PRODUCTS) { ViewProductScreen(navController) }
+
+        composable(
+            ROUTE_UPDATE_PRODUCT,
+            arguments = listOf(navArgument("productId") { type = NavType.StringType })
+        ) { backStackEntry: NavBackStackEntry ->
+            val productId = backStackEntry.arguments?.getString("productId")!!
+            UpdateProductScreen(navController, productId)
+        }
     }
 }
-
-
