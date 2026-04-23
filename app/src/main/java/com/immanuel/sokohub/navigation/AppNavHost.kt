@@ -8,7 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import androidx.navigation.safe.args.generator.NavType
+import androidx.navigation.NavType
 import com.immanuel.sokohub.ui.screens.about.AboutScreen
 import com.immanuel.sokohub.ui.screens.auth.LoginScreen
 import com.immanuel.sokohub.ui.screens.home.HomeScreen
